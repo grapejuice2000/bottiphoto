@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>写真撮影会 詳細ページ｜劇場版ぼっちの冒険2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;700&family=Noto+Sans+JP:wght@400;500&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --purple-main: #7722dd;
+    --purple-light: #9944ff;
+    --purple-pale: #aa66ff;
+    --purple-dark: #3a008a;
+    --purple-deep: #1a0044;
+    --gold: #ffd700;
+    --gold-dark: #c8a000;
+    --gold-pale: #ffe88a;
+    --curtain: #6600cc;
+    --curtain-dark: #4400aa;
+    --curtain-shadow: #33007a;
+    --white: #ffffff;
+    --off-white: #f5eeff;
+    --text-muted: #cc99ee;
+    --text-dim: #9966cc;
+  }
+
+  body {
+    background: var(--purple-deep);
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  .page {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--purple-main);
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ===== HERO / STAGE ===== */
+  .hero {
+    position: relative;
+    background: linear-gradient(180deg, var(--purple-deep) 0%, var(--purple-dark) 60%, var(--purple-main) 100%);
+    overflow: hidden;
+  }
+
+  /* 背景の星 */
+  .stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--dur, 2.5s) infinite alternate ease-in-out;
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.1; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.1); }
+  }
+
+  /* スポットライト */
+  .spotlight {
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    height: 380px;
+    background: radial-gradient(ellipse at 50% 0%,
+      rgba(255,240,255,0.22) 0%,
+      rgba(200,120,255,0.12) 35%,
+      rgba(140,60,220,0.05) 60%,
+      transparent 75%);
+    pointer-events: none;
+  }
+
+  /* カーテンエリア */
+  .curtain-wrap {
+    display: flex;
+    width: 100%;
+    height: 300px;
+    position: relative;
+  }
+
+  .curtain {
+    flex: 0 0 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .curtain-l {
+    background: linear-gradient(to right,
+      var(--curtain-shadow) 0%,
+      var(--curtain-dark) 20%,
+      var(--curtain) 55%,
+      var(--curtain-dark) 85%,
+      var(--curtain-shadow) 100%);
+  }
+  .curtain-r {
+    background: linear-gradient(to left,
+      var(--curtain-shadow) 0%,
+      var(--curtain-dark) 20%,
+      var(--curtain) 55%,
+      var(--curtain-dark) 85%,
+      var(--curtain-shadow) 100%);
+  }
+
+  /* カーテンの折り目 */
+  .fold {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 10px;
+    background: rgba(0,0,0,0.2);
+  }
+  .curtain-l .fold:nth-child(1) { left: 12px; }
+  .curtain-l .fold:nth-child(2) { left: 36px; }
+  .curtain-l .fold:nth-child(3) { left: 62px; }
+  .curtain-r .fold:nth-child(1) { right: 12px; }
+  .curtain-r .fold:nth-child(2) { right: 36px; }
+  .curtain-r .fold:nth-child(3) { right: 62px; }
+
+  /* カーテンの光沢 */
+  .sheen {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 16px;
+    background: rgba(220,180,255,0.15);
+  }
+  .curtain-l .sheen { left: 22px; }
+  .curtain-r .sheen { right: 22px; }
+
+  /* 金縁 */
+  .gold-edge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(to bottom,
+      var(--gold-pale), var(--gold), var(--gold-dark),
+      var(--gold), var(--gold-pale), var(--gold),
+      var(--gold-dark), var(--gold), var(--gold-pale));
+    box-shadow: 0 0 8px rgba(255,215,0,0.5);
+  }
+  .curtain-l .gold-edge { right: 0; }
+  .curtain-r .gold-edge { left: 0; }
+
+  /* タッセル */
+  .tassel {
+    position: absolute;
+    bottom: -2px;
+    font-size: 28px;
+    color: var(--gold);
+    text-shadow: 0 0 8px rgba(255,215,0,0.7);
+    line-height: 1;
+  }
+  .curtain-l .tassel { right: -2px; }
+  .curtain-r .tassel { left: -2px; }
+
+  /* ステージ中央 */
+  .stage-center {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 8px 20px;
+  }
+
+  /* アーチ型フレーム */
+  .arch {
+    position: absolute;
+    top: 0;
+    left: -2px;
+    right: -2px;
+    bottom: 0;
+    border: 1.5px solid rgba(255,215,0,0.3);
+    border-bottom: none;
+    border-radius: 100px 100px 0 0;
+    pointer-events: none;
+    box-shadow: inset 0 0 30px rgba(180,80,255,0.1);
+  }
+  .arch::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    bottom: 0;
+    border: 1px solid rgba(255,215,0,0.12);
+    border-bottom: none;
+    border-radius: 90px 90px 0 0;
+  }
+
+  /* ヒーローテキスト */
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .eyebrow-line {
+    width: 28px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .eyebrow-line.r {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+  .eyebrow-text {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 400;
+  }
+
+  .hero-sparkle {
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.3em;
+    margin-bottom: 10px;
+    display: block;
+    text-shadow: 0 0 10px rgba(255,215,0,0.7);
+    animation: glow 2s infinite alternate;
+  }
+  @keyframes glow {
+    0% { text-shadow: 0 0 6px rgba(255,215,0,0.5); }
+    100% { text-shadow: 0 0 16px rgba(255,215,0,0.9), 0 0 30px rgba(255,215,0,0.4); }
+  }
+
+  .hero-subtitle {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 20px;
+    letter-spacing: 0.28em;
+    color: #e8d0ff;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', cursive;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #fff;
+    line-height: 1.1;
+    display: block;
+    text-align: center;
+    text-shadow:
+      0 0 20px rgba(255,230,255,1),
+      0 0 40px rgba(200,120,255,0.7),
+      0 0 70px rgba(160,80,255,0.4);
+  }
+
+  .hero-divider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 14px 0 0;
+    width: 100%;
+    padding: 0 8px;
+  }
+  .hdiv-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255,215,0,0.5), transparent);
+  }
+  .hdiv-diamond {
+    width: 7px;
+    height: 7px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    box-shadow: 0 0 6px rgba(255,215,0,0.7);
+  }
+
+  /* ステージフロア */
+  .stage-floor {
+    width: 100%;
+    height: 12px;
+    background: linear-gradient(to bottom, var(--purple-dark), var(--purple-main));
+  }
+
+  /* 電球ライト */
+  .stage-lights {
+    display: flex;
+    justify-content: center;
+    gap: 11px;
+    padding: 8px 16px 6px;
+    background: var(--purple-main);
+  }
+  .bulb {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold-pale);
+    box-shadow: 0 0 8px var(--gold), 0 0 16px rgba(255,215,0,0.5);
+    animation: bulb-flicker var(--bd, 3s) infinite alternate ease-in-out;
+  }
+  @keyframes bulb-flicker {
+    0% { opacity: 0.8; box-shadow: 0 0 6px var(--gold), 0 0 12px rgba(255,215,0,0.4); }
+    100% { opacity: 1; box-shadow: 0 0 10px var(--gold), 0 0 20px rgba(255,215,0,0.7); }
+  }
+  .bulb:nth-child(even) { background: #fff8cc; --bd: 2.3s; }
+  .bulb:nth-child(3n) { --bd: 4s; }
+
+  /* 客席 */
+  .seats {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    padding: 9px 20px 2px;
+    background: var(--purple-main);
+  }
+  .seat {
+    width: 20px;
+    height: 14px;
+    border-radius: 4px 4px 0 0;
+    background: var(--purple-dark);
+    border: 1px solid rgba(180,100,255,0.35);
+    box-shadow: inset 0 -2px 4px rgba(0,0,0,0.2);
+  }
+  .seat:nth-child(3n) { background: var(--purple-deep); }
+
+  /* ===== BODY ===== */
+  .body {
+    background: var(--purple-main);
+    padding: 0 0 32px;
+  }
+
+  .section-label {
+    font-size: 9px;
+    color: #ddaaff;
+    letter-spacing: 0.22em;
+    margin: 30px 20px 14px;
+    font-family: 'Noto Sans JP', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before, .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(220,160,255,0.25);
+  }
+
+  /* チケットボタン */
+  .btn-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 16px;
+  }
+
+  .btn-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    transition: filter 0.15s, transform 0.1s;
+    border: none;
+    cursor: pointer;
+  }
+  .btn-card:hover { filter: brightness(1.1); }
+  .btn-card:active { transform: scale(0.98); filter: brightness(0.9); }
+
+  /* 左の金ライン */
+  .btn-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--gold-pale), var(--gold), var(--gold-dark));
+    box-shadow: 0 0 8px rgba(255,215,0,0.6);
+  }
+
+  /* 右上のキラリ */
+  .btn-card::after {
+    content: '✦';
+    position: absolute;
+    top: 8px;
+    right: 42px;
+    font-size: 10px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  .btn-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .btn-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 500;
+    flex-shrink: 0;
+    background: rgba(0,0,0,0.25);
+    color: white;
+    font-family: 'Noto Serif JP', serif;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .btn-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: white;
+    font-family: 'Noto Sans JP', sans-serif;
+    line-height: 1.2;
+  }
+  .btn-hint {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 4px;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .btn-arrow {
+    font-size: 22px;
+    color: rgba(255,255,255,0.65);
+  }
+
+  .btn-yuki  { background: linear-gradient(135deg, #5500bb, #6600cc); }
+  .btn-kazu  { background: linear-gradient(135deg, #006600, #008800); }
+  .btn-yuu   { background: linear-gradient(135deg, #990000, #bb0000); }
+  .btn-movie { background: linear-gradient(135deg, #994400, #bb5500); }
+  .btn-movie::before { background: linear-gradient(to bottom, #ffaa44, #ff8800, #cc5500); }
+
+  /* ===== 注意事項セクション ===== */
+  .divider-ornament {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 36px 16px 0;
+  }
+  .dorn-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255,215,0,0.4), transparent);
+  }
+  .dorn-center {
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    font-family: 'Noto Serif JP', serif;
+    white-space: nowrap;
+  }
+
+  .notes-block {
+    padding: 0 16px;
+    margin-top: 18px;
+  }
+
+  .rule-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(220,180,255,0.12);
+    border-left: 3px solid rgba(180,120,255,0.5);
+    transition: background 0.2s;
+  }
+  .rule-card:hover {
+    background: rgba(255,255,255,0.09);
+  }
+
+  .rule-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 8px;
+  }
+  .rule-icon {
+    font-size: 17px;
+    color: var(--purple-pale);
+    flex-shrink: 0;
+  }
+  .rule-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #f0ddff;
+    font-family: 'Noto Sans JP', sans-serif;
+    letter-spacing: 0.03em;
+  }
+  .rule-body {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.85;
+    padding-left: 26px;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  .tag {
+    display: inline-block;
+    border-radius: 4px;
+    padding: 2px 9px;
+    font-size: 12px;
+    margin-top: 5px;
+    margin-right: 4px;
+    font-weight: 500;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .tag-ok  { background: rgba(0,160,70,0.2);  color: #55ee99; border: 1px solid rgba(0,200,80,0.25); }
+  .tag-ng  { background: rgba(200,0,0,0.22);  color: #ff8888; border: 1px solid rgba(255,80,80,0.22); }
+  .tag-ex  { background: rgba(180,100,255,0.2); color: #ddb8ff; border: 1px solid rgba(200,130,255,0.22); }
+
+  .warn-card {
+    background: rgba(100,50,0,0.4);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255,200,0,0.22);
+    border-left: 3px solid var(--gold);
+    display: flex;
+    gap: 12px;
+  }
+  .warn-icon {
+    font-size: 20px;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 1px;
+    filter: drop-shadow(0 0 4px rgba(255,215,0,0.6));
+  }
+  .warn-text {
+    font-size: 13px;
+    color: #e8c060;
+    line-height: 1.85;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .warn-text strong {
+    color: var(--gold);
+    display: block;
+    margin-bottom: 5px;
+    font-size: 14px;
+  }
+
+  /* フッター */
+  .footer {
+    text-align: center;
+    padding: 28px 0 16px;
+    font-size: 13px;
+    color: rgba(200,150,255,0.35);
+    letter-spacing: 0.25em;
+  }
+
+  /* スクロールバー非表示 */
+  ::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== STAGE HERO ===== -->
+  <div class="hero">
+
+    <!-- 星 -->
+    <div class="stars">
+      <div class="star" style="width:2px;height:2px;top:8%;left:15%;--dur:2.1s"></div>
+      <div class="star" style="width:1.5px;height:1.5px;top:5%;left:32%;--dur:3.4s"></div>
+      <div class="star" style="width:3px;height:3px;top:12%;left:50%;--dur:1.9s"></div>
+      <div class="star" style="width:1.5px;height:1.5px;top:7%;left:66%;--dur:2.8s"></div>
+      <div class="star" style="width:2px;height:2px;top:4%;left:80%;--dur:3.2s"></div>
+      <div class="star" style="width:2.5px;height:2.5px;top:18%;left:22%;--dur:4.1s"></div>
+      <div class="star" style="width:1px;height:1px;top:20%;left:75%;--dur:2.5s"></div>
+      <div class="star" style="width:2px;height:2px;top:14%;left:88%;--dur:1.7s"></div>
+      <div class="star" style="width:1.5px;height:1.5px;top:25%;left:10%;--dur:3.8s"></div>
+      <div class="star" style="width:2px;height:2px;top:30%;left:58%;--dur:2.2s"></div>
+    </div>
+
+    <div class="spotlight"></div>
+
+    <div class="curtain-wrap">
+
+      <!-- 左カーテン -->
+      <div class="curtain curtain-l">
+        <div class="fold"></div>
+        <div class="fold"></div>
+        <div class="fold"></div>
+        <div class="sheen"></div>
+        <div class="gold-edge"></div>
+        <div class="tassel">❧</div>
+      </div>
+
+      <!-- ステージ中央 -->
+      <div class="stage-center">
+        <div class="arch"></div>
+
+        <div class="eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">劇場版ぼっちの冒険2026</span>
+          <div class="eyebrow-line r"></div>
+        </div>
+
+        <span class="hero-sparkle">✦ ✦ ✦</span>
+        <span class="hero-subtitle">写 真 撮 影 会</span>
+        <span class="hero-title" style="font-family:'Noto Serif JP',serif;font-size:26px;letter-spacing:0.12em;">詳細ページ</span>
+
+        <div class="hero-divider">
+          <div class="hdiv-line"></div>
+          <div class="hdiv-diamond"></div>
+          <div class="hdiv-line"></div>
+        </div>
+      </div>
+
+      <!-- 右カーテン -->
+      <div class="curtain curtain-r">
+        <div class="fold"></div>
+        <div class="fold"></div>
+        <div class="fold"></div>
+        <div class="sheen"></div>
+        <div class="gold-edge"></div>
+        <div class="tassel">❧</div>
+      </div>
+
+    </div>
+
+    <div class="stage-floor"></div>
+
+    <!-- 電球ライト -->
+    <div class="stage-lights">
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+      <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    </div>
+
+    <!-- 客席 -->
+    <div class="seats">
+      <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+      <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+      <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+      <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+      <div class="seat"></div><div class="seat"></div><div class="seat"></div>
+      <div class="seat"></div>
+    </div>
+
+  </div><!-- /hero -->
+
+
+  <!-- ===== BODY ===== -->
+  <div class="body">
+
+    <div class="section-label">MEMBER TICKET</div>
+
+    <div class="btn-grid">
+
+      <a class="btn-card btn-yuki" href="https://tiget.net/events/496864">
+        <div class="btn-left">
+          <div class="btn-avatar">悠</div>
+          <div>
+            <div class="btn-name">悠希の券を購入</div>
+            <div class="btn-hint">tiget.net で購入する</div>
+          </div>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a class="btn-card btn-kazu" href="https://tiget.net/events/496867">
+        <div class="btn-left">
+          <div class="btn-avatar">か</div>
+          <div>
+            <div class="btn-name">かずとしの券を購入</div>
+            <div class="btn-hint">tiget.net で購入する</div>
+          </div>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a class="btn-card btn-yuu" href="https://tiget.net/events/496863">
+        <div class="btn-left">
+          <div class="btn-avatar">ユ</div>
+          <div>
+            <div class="btn-name">ユウの券を購入</div>
+            <div class="btn-hint">tiget.net で購入する</div>
+          </div>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+      <a class="btn-card btn-movie" href="https://www.youtube.com/watch?v=kWFl80qpD7o">
+        <div class="btn-left">
+          <div class="btn-avatar">▶</div>
+          <div>
+            <div class="btn-name">動画での詳しい説明</div>
+            <div class="btn-hint">参加前に必ずご確認ください</div>
+          </div>
+        </div>
+        <span class="btn-arrow">→</span>
+      </a>
+
+    </div>
+
+    <!-- 注意事項 -->
+    <div class="divider-ornament">
+      <div class="dorn-line"></div>
+      <span class="dorn-center">✦ 注 意 事 項 ✦</span>
+      <div class="dorn-line"></div>
+    </div>
+
+    <div class="notes-block">
+
+      <div class="rule-card">
+        <div class="rule-head">
+          <span class="rule-icon">🎟</span>
+          <span class="rule-title">入場資格</span>
+        </div>
+        <div class="rule-body">
+          イベントに参加される方のみ会場に入れます。<br>
+          劇場版ぼっちの冒険2026のチケットをお持ちでない方は写真撮影会に参加できません。
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-head">
+          <span class="rule-icon">👥</span>
+          <span class="rule-title">メンバーごとに購入ページが異なります</span>
+        </div>
+        <div class="rule-body">
+          上のボタンからそれぞれのメンバーの購入ページへお進みください。
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-head">
+          <span class="rule-icon">🕐</span>
+          <span class="rule-title">時間指定制</span>
+        </div>
+        <div class="rule-body">
+          ご都合のよい時間帯の券を購入してください。<br>
+          購入した券の時間帯の5分前から列にお並びいただけます。それより前にお並びいただくことはできません。<br><br>
+          <span class="tag tag-ex">例</span>
+          17:10〜17:40の券 → 17:05から並べます。それより前はステージに上がらないでください。
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-head">
+          <span class="rule-icon">📍</span>
+          <span class="rule-title">写真会の場所</span>
+        </div>
+        <div class="rule-body">
+          写真会はイベント終了後にステージ上で開催します。列もステージ上に作ります。
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-head">
+          <span class="rule-icon">📸</span>
+          <span class="rule-title">1枚購入で写真1枚</span>
+        </div>
+        <div class="rule-body">
+          何人同時に映っていただいても構いません。写真に映る人数は自由です。<br><br>
+          <span class="tag tag-ex">例</span>
+          3人家族だけど写真は1枚でいい → 1枚だけ購入。3人でお並びいただけます。
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-head">
+          <span class="rule-icon">🛒</span>
+          <span class="rule-title">購入制限</span>
+        </div>
+        <div class="rule-body">
+          たくさんの方に機会を設けるため、1つの時間帯で1枚までの購入制限があります。他の時間帯を購入する場合は購入後にページを入り直してください。<br><br>
+          また、1つの時間帯で複数メンバーの券の購入はご遠慮ください。<br><br>
+          <span class="tag tag-ng">NG</span> 16時半の悠希 ＋ 16時半のユウ（同じ時間帯に2メンバー）<br>
+          <span class="tag tag-ok">OK</span> 16時半の悠希 ＋ 17時10分のユウ（時間帯が異なる）<br>
+          <span class="tag tag-ok">OK</span> 16時半の悠希 ＋ 17時10分の悠希（同メンバー・別時間帯）<br><br>
+          時間帯が被らなければ何枚でも購入可能です。
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-head">
+          <span class="rule-icon">⏰</span>
+          <span class="rule-title">時間外の撮影はできません</span>
+        </div>
+        <div class="rule-body">
+          購入した券の時間外での撮影はできません。必ず時間内にお越しください。<br><br>
+          <span class="tag tag-ex">例</span>
+          15:10〜15:40の券を購入 → 必ず15:40までに列にお並びください。
+        </div>
+      </div>
+
+      <div class="warn-card">
+        <span class="warn-icon">⚠️</span>
+        <div class="warn-text">
+          <strong>キャンセル・変更不可</strong>
+          このチケットはいかなる事情があってもキャンセル・変更等はいたしかねます。あらかじめご了承ください。<br><br>
+          今回たくさんの方がお越しいただく予定のため、メンバーと会話する時間は非常に短いことが予想されます。あらかじめご了承ください。
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">✦ ✦ ✦</div>
+
+  </div><!-- /body -->
+
+</div><!-- /page -->
+</body>
+</html>
